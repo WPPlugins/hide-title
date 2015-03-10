@@ -3,7 +3,7 @@
 Plugin Name: Hide Title
 Plugin URI: http://dojodigital.com
 Description: Allows authors to hide the title tag on single pages and posts via the edit post screen.
-Version: 1.0.2
+Version: 1.0.3
 Author: Randall Runnels
 Author URI: http://dojodigital.com
 */
@@ -65,7 +65,7 @@ if ( !class_exists( 'DojoDigitalHideTitle' ) ) {
 <script type="text/javascript">
 	jQuery(document).ready(function($){
 	
-		if( $('<?php echo $this->selector; ?>') ) {
+		if( $('<?php echo $this->selector; ?>').length != 0 ) {
 			$('<?php echo $this->selector; ?> span.<?php echo $this->slug; ?>').parents('<?php echo $this->selector; ?>:first').hide();
 		} else {
 			$('h1 span.<?php echo $this->slug; ?>').parents('h1:first').hide();
