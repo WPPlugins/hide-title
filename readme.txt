@@ -2,14 +2,14 @@
 
 Contributors: dojodigital
 Plugin Name: Hide Title
-Plugin URI: http://dojodigital.com/developer-tools/hide-title/
+Plugin URI: http://hidetitle.dojodigital.com/
 Tags: wp, title
 Author URI: http://dojodigital.com/
 Author: Dojo Digital
 Requires at least: 3.0
-Tested up to: 3.4.1
-Stable tag: 1.0.1
-Version: 1.0.1
+Tested up to: 3.4.2
+Stable tag: 1.0.2
+Version: 1.0.2
 
 Allows authors to hide the title on single pages and posts via the edit post screen.
 
@@ -28,6 +28,11 @@ This plugin allows the author of a post or page to hide the title and it's conta
 
 == Changelog == 
 
+= 1.0.2 =
+
+* Added logic to flag when wp_head has run to prevent changes being made to the title in the &gt;head&lt; area.
+* Fixed a bug that caused multiple meta field entries.
+
 = 1.0.1 =
 
 * Changed the jQuery to use a less brute force method of hiding the title.
@@ -35,21 +40,28 @@ This plugin allows the author of a post or page to hide the title and it's conta
 
 == Upgrade Notice == 
 
+= 1.0.2 =
+
+* This version flags when wp_head has run to prevent changes being made to the title in the <head> area and fixed a glitch reported by several users that caused multiple meta entries to be created.
+
 = 1.0.1 =
 
 * This version uses a less brute force method of hiding the title by trying to find and hide `.entry-title` before looking for the title inside of `h1` or `h2` tags and hiding them. This version also adds a method for theme editors to change the selector from the default `.entry-title` to whatever they want to use.
 
 == Frequently Asked Questions ==
 
+
+= I upgraded to 1.0.2 and the plugin stopped working. Why? =
+
+It is possible that your theme does not have the wp_head function in it's header.php file. In general all themes are suppose to have it, and version 1.0.2 looks for it to prevent adding bad code to the `<head>` area of the page. If you have access to your theme file simply add `<?php wp_head(); ?>` to header.php just before the `</head>` tag. If not, this plugin will no longer be compatible with your theme. 
+
 = Hey! This plugin is hiding things I don't want hidden! =
 
 By default this plugin looks for the `.entry-title` class and hides it. If it doesn't find it it will look for any `h1` or `h2` elements that contain the title and hide them instead. To change the default `.entry-title` selector to something that makes more sense to you, add the following code to the functions.php file of your current theme:
 
 `global $DojoDigitalHideTitle;
-if ( isset( $DojoDigitalHideTitle ) ){
-	// Be sure to replace ".your-selector" with your selector!
-	$DojoDigitalHideTitle->set_selector('.entry-title');
-}`
+// Be sure to replace ".your-selector" with your selector!
+$DojoDigitalHideTitle->set_selector('.your-selector');`
 
 As noted in the comments, you'll need to replace the string `.your-selector` with the css selector you'd like hidden. It can be any valid css selector such as `h1`, `.myclass`, `#myid`, etc. I recommend using a class or id to avoid accidentally hiding unforeseen elements.
 
