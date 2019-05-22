@@ -2,14 +2,14 @@
 
 Contributors: dojodigital, kraftbj
 Plugin Name: Hide Title
-Plugin URI: http://hidetitle.dojodigital.com/
+Plugin URI: http://dojodigital.com/
 Tags: wp, title
 Author URI: http://dojodigital.com/
 Author: Dojo Digital
 Requires at least: 3.2
-Tested up to: 5.0
-Stable tag: 1.0.6
-Version: 1.0.6
+Tested up to: 5.2.1
+Stable tag: 1.0.8
+Version: 1.0.8
 
 Allows authors to hide the title on single pages and posts via the edit post screen.
 
@@ -27,6 +27,11 @@ This plugin allows the author of a post or page to hide the title and it's conta
 1. This Meta Box will be added to the Edit screen for pages & posts
 
 == Changelog ==
+= 1.0.8 =
+
+* Fixed Deletion Error
+* Removed WP-Updates
+* Added a body class of dojo-hide-title
 
 = 1.0.6 =
 
